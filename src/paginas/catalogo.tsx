@@ -130,6 +130,7 @@ const categories = [
 const subcategoriesList: Record<string, { id: string, name: string, image?: string, images?: string[] }[]> = {
   natal: [
     { id: 'all', name: 'Todos os Mimos de Natal' },
+    { id: 'globo-de-neve', name: 'Globo de Neve', image: '/images/globo de neve.jpg' },
     { id: 'quadros-natalinos', name: 'Quadros Natalinos', image: '/images/quadros natalinos.jpg' },
     { id: 'mini-arvore-polaroide', name: 'Mini árvore polaroide', image: '/images/WhatsApp Image 2026-10-08 at 18.56.45.jpeg' },
     { id: 'polaroide-natalina', name: 'Polaroide Natalina', image: '/images/polaroide natalina.jpg' },
@@ -203,7 +204,7 @@ const subcategoriesList: Record<string, { id: string, name: string, image?: stri
   ],
   fotos: [
     { id: 'all', name: 'Todas as Fotos' },
-    { id: 'polaroide', name: 'Polaroide', image: imgPolaroidClassica2, images: [imgPolaroidClassica2, imgPolaroidClassica1, imgPolaroidGrande2, imgPolaroidGrande1, imgPolaroidMini2, imgPolaroidMini1] },
+    { id: 'polaroide', name: 'Polaroide', image: '/images/micropolaroides.jpg', images: ['/images/micropolaroides.jpg'] },
     { id: '3x4', name: 'Fotos 3x4', image: imgFoto3x4_1, images: [imgFoto3x4_1, imgFoto3x4_2] },
     { id: '10x15', name: 'Fotos 10x15', image: imgFoto10x15_1, images: [imgFoto10x15_1, imgFoto10x15_2] },
     { id: 'a5', name: 'Fotos A5', image: imgFotoA5_1, images: [imgFotoA5_1, imgFotoA5_2] },
@@ -282,7 +283,6 @@ const subcategoriesList: Record<string, { id: string, name: string, image?: stri
     { id: 'arte-personalizada', name: 'Arte Personalizada', image: imgCartaoGeneric },
     { id: 'identidade-visual', name: 'Identidade Visual', image: imgIdentidadeVisualSamira },
     { id: 'logomarca', name: 'Logomarca', image: imgLogoDianaSantos, images: [imgLogoDianaSantos, imgLogoSolangeAlves, imgLogoKatiaNunes] },
-    { id: 'buque-borboletas', name: 'Buquê de Borboletas', image: imgBuqueBorboletas },
     { id: 'calendario', name: 'Calendário', image: imgCalendarioMini1, images: [imgCalendarioMini1, imgCalendarioMini2] },
     { id: 'imas-geladeira', name: 'Ímãs de Geladeira', image: imgImaGeladeira1, images: [imgImaGeladeira1, imgImaGeladeira2] },
     { id: 'topo-de-bolo', name: 'Topo de Bolo', image: '/images/topo.jpeg' },
@@ -313,7 +313,7 @@ const SubcategoryImage = ({ sub }: { sub: { id: string, image?: string, images?:
   const displayImage = (sub.images && sub.images.length > 0) ? sub.images[index] : sub.image;
 
   // Reduced zoom for specific subcategories requested by user
-  const lowZoomCategories = ['mini-arvore-polaroide', 'plaquinha-mdf', 'piramide', 'milk', 'lanchinho', 'caixa-docinho', 'porta-caneta', 'porta-sabonete', 'cubo', 'cachepo', 'centro-mesa', 'porta-bis', 'mc-donalds', 'porta-tubete'];
+  const lowZoomCategories = ['globo-de-neve', 'mini-arvore-polaroide', 'plaquinha-mdf', 'piramide', 'milk', 'lanchinho', 'caixa-docinho', 'porta-caneta', 'porta-sabonete', 'cubo', 'cachepo', 'centro-mesa', 'porta-bis', 'mc-donalds', 'porta-tubete'];
   const isLowZoom = lowZoomCategories.includes(sub.id);
 
   return (
@@ -474,26 +474,42 @@ const Catalogo = () => {
           {/* Subcategory Cards Grid (Generic "Portal" for categories with subcategories) */}
           {selectedCategory && subcategoriesList[selectedCategory] && selectedSubcategory === 'all' && (
             <div className="mb-16">
-              <h2 className="font-heading text-2xl font-bold mb-8 text-center uppercase tracking-wider text-[#4A2E2E]/70">
-                {selectedCategory === 'dia-dos-namorados' ? 'Escolha o presente do seu ' : 'Escolha o modelo de '}
-                <span className="text-[#D42637]">{categories.find(c => c.id === selectedCategory)?.name}</span>
-              </h2>
+              <div className="text-center mb-8">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-red-100 text-[#D42637] text-xs font-bold rounded-full mb-2 uppercase tracking-wider border border-red-200">
+                  🎅 Modelos & Variações
+                </span>
+                <h2 className="font-heading text-2xl md:text-3xl font-bold text-[#4A2E2E]">
+                  {selectedCategory === 'dia-dos-namorados' ? 'Escolha o presente do seu ' : 'Escolha o modelo de '}
+                  <span className="text-[#D42637]">{categories.find(c => c.id === selectedCategory)?.name}</span> 🎄
+                </h2>
+              </div>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
                 {subcategoriesList[selectedCategory].filter(sub => sub.id !== 'all').map((sub, index) => (
                   <button
                     key={sub.id}
                     onClick={() => handleSubcategoryChange(sub.id)}
-                    className="group bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-card transition-all duration-500 hover:-translate-y-2 border border-red-100 hover:border-red-300 animate-fade-in"
-                    style={{ animationDelay: `${index * 0.1}s` }}
+                    className="group relative bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-card hover:shadow-red-200/50 transition-all duration-300 hover:-translate-y-2 border-2 border-red-100/90 hover:border-[#D42637] animate-fade-in flex flex-col justify-between"
+                    style={{ animationDelay: `${index * 0.05}s` }}
                   >
-                    <div className="aspect-square overflow-hidden bg-red-50/40">
+                    {/* Linha Vermelha decorativa */}
+                    <div className="absolute top-0 left-0 right-0 h-1 bg-[#D42637] opacity-0 group-hover:opacity-100 transition-opacity z-20" />
+
+                    {/* Tag no topo */}
+                    <span className="absolute top-2.5 right-2.5 z-10 text-[10px] bg-white/95 backdrop-blur-sm border border-red-200/80 text-[#D42637] font-bold px-2 py-0.5 rounded-full shadow-xs flex items-center gap-0.5 group-hover:bg-[#D42637] group-hover:text-white group-hover:border-[#D42637] transition-all">
+                      🎄 Ver
+                    </span>
+
+                    <div className="aspect-square overflow-hidden bg-red-50/30 relative border-b border-red-100/70">
                       <SubcategoryImage sub={sub} />
                     </div>
 
-                    <div className="p-4 text-center bg-gradient-to-b from-transparent to-red-50/40">
-                      <h3 className="font-heading font-bold text-[#4A2E2E] group-hover:text-[#D42637] transition-colors text-sm">
+                    <div className="p-3.5 text-center bg-gradient-to-b from-[#FFF9F5] to-red-50/40 w-full flex flex-col items-center justify-between flex-1">
+                      <h3 className="font-heading font-bold text-[#4A2E2E] group-hover:text-[#D42637] transition-colors text-xs sm:text-sm leading-snug">
                         {sub.name}
                       </h3>
+                      <span className="mt-2 text-[10px] font-bold text-[#2D6A4F] bg-emerald-50 border border-emerald-200/70 px-2.5 py-0.5 rounded-full group-hover:bg-[#D42637] group-hover:text-white group-hover:border-[#D42637] transition-all shadow-xs">
+                        Ver opções 🎁
+                      </span>
                     </div>
                   </button>
                 ))}

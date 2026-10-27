@@ -54,9 +54,9 @@
 
     --radius: 1rem;
 
-    /* Gradientes da Marca & Natal */
+    /* Cores de Botões & Fundos */
     --gradient-hero: linear-gradient(135deg, #FFF3F3 0%, #FFE4E6 40%, #E0F2FE 80%, #F0FDF4 100%);
-    --gradient-button: linear-gradient(135deg, #D42637 0%, #FF89B0 50%, #F59E0B 100%);
+    --gradient-button: #D42637;
     --gradient-card: linear-gradient(180deg, #FFFFFF 0%, #FFF3F3 100%);
 
     /* Cores Especiais do Clima Natalino 🎄 */
@@ -191,16 +191,11 @@
   }
 
   .btn-colorful {
-    @apply relative overflow-hidden isolate border-none transition-all duration-300 shadow-button active:scale-95 text-white font-semibold;
+    @apply relative overflow-hidden border-none transition-all duration-300 shadow-button active:scale-95 text-white font-semibold bg-[#D42637] hover:bg-[#B91C1C];
   }
 
   .btn-colorful::before {
-    content: '';
-    @apply absolute inset-0 -z-10 bg-gradient-to-r from-[#D42637] via-[#FF89B0] to-[#F59E0B] opacity-90 transition-opacity duration-500;
-  }
-
-  .btn-colorful:hover::before {
-    @apply opacity-100;
+    display: none;
   }
 
   .btn-colorful>* {

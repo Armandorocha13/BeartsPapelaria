@@ -68,10 +68,10 @@ const Carrinho = () => {
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-12">
                     <div>
                         <h1 className="font-heading text-3xl md:text-4xl font-bold text-foreground">
-                            Seu <span className="text-primary">Carrinho</span>
+                            Seu <span className="text-[#D42637]">Carrinho</span> 🎄
                         </h1>
                         <p className="text-muted-foreground mt-2">
-                            Você tem {totalItems} item(s) no carrinho
+                            Você tem <span className="font-semibold text-[#D42637]">{totalItems}</span> {totalItems === 1 ? 'item' : 'itens'} no carrinho
                         </p>
                     </div>
                     <ButtonColorful asChild className="w-fit h-11">
@@ -83,13 +83,13 @@ const Carrinho = () => {
                 </div>
 
                 {items.length === 0 ? (
-                    <div className="bg-card rounded-3xl p-12 text-center shadow-soft animate-fade-in border border-border">
-                        <div className="w-24 h-24 bg-accent rounded-full flex items-center justify-center mx-auto mb-6">
-                            <ShoppingBag className="w-12 h-12 text-primary" />
+                    <div className="bg-card rounded-3xl p-12 text-center shadow-soft animate-fade-in border border-red-100">
+                        <div className="w-24 h-24 bg-red-50 border-2 border-red-100 rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm">
+                            <ShoppingBag className="w-12 h-12 text-[#D42637]" />
                         </div>
-                        <h2 className="text-2xl font-bold mb-4">Seu carrinho está vazio</h2>
+                        <h2 className="text-2xl font-bold mb-4 text-[#4A2E2E]">Seu carrinho está vazio 🎅</h2>
                         <p className="text-muted-foreground mb-8 max-w-md mx-auto">
-                            Parece que você ainda não adicionou nenhum produto. Que tal explorar nosso catálogo e encontrar algo especial?
+                            Parece que você ainda não adicionou nenhum presente. Que tal explorar nosso catálogo e encontrar algo especial?
                         </p>
                         <ButtonColorful asChild className="h-12 px-8">
                             <Link to="/catalogo">Ver Produtos</Link>
@@ -102,9 +102,9 @@ const Carrinho = () => {
                             {items.map((item) => (
                                 <div
                                     key={`${item.id}-${item.paperType}-${item.handleType}-${item.magnetType}-${item.secondaryVariation}`}
-                                    className="bg-card rounded-2xl p-4 md:p-6 shadow-soft border border-border flex flex-col sm:flex-row items-center gap-6 animate-fade-in"
+                                    className="bg-card rounded-2xl p-4 md:p-6 shadow-soft border border-red-100/80 hover:border-red-200 transition-colors flex flex-col sm:flex-row items-center gap-6 animate-fade-in"
                                 >
-                                    <div className="w-24 h-24 md:w-32 md:h-32 rounded-xl overflow-hidden bg-secondary flex-shrink-0">
+                                    <div className="w-24 h-24 md:w-32 md:h-32 rounded-xl overflow-hidden bg-red-50/40 border border-red-100/60 flex-shrink-0">
                                         <img
                                             src={item.image}
                                             alt={item.name}
@@ -113,53 +113,53 @@ const Carrinho = () => {
                                     </div>
 
                                     <div className="flex-1 text-center sm:text-left">
-                                        <h3 className="font-heading font-bold text-lg md:text-xl text-foreground mb-1">
+                                        <h3 className="font-heading font-bold text-lg md:text-xl text-[#4A2E2E] mb-1">
                                             {item.name}
                                         </h3>
-                                        <div className="flex flex-wrap items-center gap-2 mb-4">
-                                            <p className="text-sm text-muted-foreground uppercase tracking-wider">
+                                        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-4">
+                                            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                                                 {item.category === 'dia-dos-namorados' || item.category === 'presentes-afetivos' ? 'presentes afetivos' : item.category}
                                             </p>
                                             {item.paperType && item.category !== 'dia-dos-namorados' && item.category !== 'presentes-afetivos' && (
-                                                <span className="text-[10px] bg-primary/10 text-primary font-bold px-2 py-0.5 rounded-full shadow-sm">
+                                                <span className="text-[10px] bg-red-50 text-[#D42637] border border-red-200/80 font-bold px-2.5 py-0.5 rounded-full shadow-xs">
                                                     {item.paperType}
                                                 </span>
                                             )}
                                             {item.handleType && (
-                                                <span className="text-[10px] bg-accent/20 text-accent-foreground font-bold px-2 py-0.5 rounded-full shadow-sm">
+                                                <span className="text-[10px] bg-amber-50 text-amber-800 border border-amber-200/80 font-bold px-2.5 py-0.5 rounded-full shadow-xs">
                                                     {item.handleType}
                                                 </span>
                                             )}
                                             {item.magnetType && item.magnetType !== 'Sem Ímã' && (
-                                                <span className="text-[10px] bg-purple-100 text-purple-700 font-bold px-2 py-0.5 rounded-full shadow-sm">
+                                                <span className="text-[10px] bg-emerald-50 text-[#2D6A4F] border border-emerald-200/80 font-bold px-2.5 py-0.5 rounded-full shadow-xs">
                                                     {item.magnetType}
                                                 </span>
                                             )}
                                             {item.secondaryVariation && (
-                                                <span className="text-[10px] bg-secondary text-secondary-foreground font-bold px-2 py-0.5 rounded-full shadow-sm">
+                                                <span className="text-[10px] bg-red-50 text-[#D42637] border border-red-200/80 font-bold px-2.5 py-0.5 rounded-full shadow-xs">
                                                     {item.secondaryVariation}
                                                 </span>
                                             )}
                                         </div>
 
                                         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-6">
-                                            <div className="flex items-center gap-3 bg-secondary/50 rounded-2xl p-1">
+                                            <div className="flex items-center gap-3 bg-red-50/60 border border-red-100 rounded-2xl p-1">
                                                 <button
                                                     onClick={() => updateQuantity(item.id, item.quantity - 1, item.paperType, item.handleType, item.magnetType, item.secondaryVariation)}
-                                                    className="w-10 h-10 flex items-center justify-center rounded-xl bg-background hover:text-primary transition-colors shadow-sm"
+                                                    className="w-10 h-10 flex items-center justify-center rounded-xl bg-background hover:text-[#D42637] hover:bg-red-50 transition-colors shadow-xs"
                                                 >
                                                     <Minus className="w-4 h-4" />
                                                 </button>
-                                                <span className="w-8 text-center font-bold">{item.quantity}</span>
+                                                <span className="w-8 text-center font-bold text-[#4A2E2E]">{item.quantity}</span>
                                                 <button
                                                     onClick={() => updateQuantity(item.id, item.quantity + 1, item.paperType, item.handleType, item.magnetType, item.secondaryVariation)}
-                                                    className="w-10 h-10 flex items-center justify-center rounded-xl bg-background hover:text-primary transition-colors shadow-sm"
+                                                    className="w-10 h-10 flex items-center justify-center rounded-xl bg-background hover:text-[#D42637] hover:bg-red-50 transition-colors shadow-xs"
                                                 >
                                                     <Plus className="w-4 h-4" />
                                                 </button>
                                             </div>
 
-                                            <div className="text-lg font-bold text-primary">
+                                            <div className="text-xl font-bold text-[#D42637]">
                                                 {formatPrice(item.price * item.quantity)}
                                             </div>
                                         </div>
@@ -167,7 +167,7 @@ const Carrinho = () => {
 
                                     <button
                                         onClick={() => removeItem(item.id, item.paperType, item.handleType, item.magnetType, item.secondaryVariation)}
-                                        className="p-3 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-2xl transition-all"
+                                        className="p-3 text-muted-foreground hover:text-red-600 hover:bg-red-50 rounded-2xl transition-all"
                                         title="Remover item"
                                     >
                                         <Trash2 className="w-6 h-6" />
@@ -177,22 +177,25 @@ const Carrinho = () => {
                         </div>
 
                         {/* Summary Card */}
-                        <div className="bg-card rounded-3xl p-8 shadow-card border border-border sticky top-24">
-                            <h2 className="font-heading text-2xl font-bold mb-6">Resumo</h2>
+                        <div className="bg-card rounded-3xl p-8 shadow-card border border-red-100/90 sticky top-24">
+                            <h2 className="font-heading text-2xl font-bold mb-6 text-[#4A2E2E] flex items-center gap-2">
+                                <span>Resumo</span>
+                                <span className="text-xl">🎁</span>
+                            </h2>
 
                             <div className="space-y-4 mb-8">
                                 <div className="flex justify-between text-muted-foreground">
                                     <span>Subtotal ({totalItems} itens)</span>
-                                    <span>{formatPrice(totalPrice + discount)}</span>
+                                    <span className="font-medium text-[#4A2E2E]">{formatPrice(totalPrice + discount)}</span>
                                 </div>
                                 
                                 {discount > 0 && (
-                                    <div className="flex justify-between text-green-600 font-medium">
+                                    <div className="flex justify-between text-[#2D6A4F] font-semibold bg-emerald-50 border border-emerald-200/60 rounded-xl px-3 py-2">
                                         <div className="flex flex-col">
-                                            <span>Desconto ({activeCoupon})</span>
+                                            <span className="text-xs">Desconto ({activeCoupon})</span>
                                             <button 
                                                 onClick={handleRemoveCoupon}
-                                                className="text-[10px] text-left underline opacity-70 hover:opacity-100"
+                                                className="text-[10px] text-left underline opacity-75 hover:opacity-100 text-[#D42637]"
                                             >
                                                 Remover cupom
                                             </button>
@@ -201,84 +204,86 @@ const Carrinho = () => {
                                     </div>
                                 )}
 
-                                <div className="flex justify-between text-muted-foreground">
+                                <div className="flex justify-between items-center text-muted-foreground">
                                     <span>Frete</span>
-                                    <span className="text-primary font-medium">A combinar</span>
+                                    <span className="text-xs font-semibold text-[#2D6A4F] bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200/60">
+                                        A combinar
+                                    </span>
                                 </div>
 
-                                <div className="h-px bg-border my-4" />
+                                <div className="h-px bg-red-100/80 my-4" />
 
                                 {/* Coupon Code Input */}
                                 <div className="space-y-2">
-                                    <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Possui um cupom?</label>
+                                    <label className="text-xs font-bold uppercase tracking-wider text-[#4A2E2E]">Possui um cupom?</label>
                                     <div className="flex gap-2">
                                         <input
                                             type="text"
                                             value={couponInput}
                                             onChange={(e) => setCouponInput(e.target.value)}
-                                            className="flex-1 bg-secondary/30 border-none rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-primary/20 transition-all outline-none uppercase"
+                                            className="flex-1 bg-[#FFF9F5] border border-red-200/80 rounded-xl px-4 py-2 text-sm focus:border-[#D42637] focus:ring-2 focus:ring-red-100 transition-all outline-none uppercase font-semibold text-[#4A2E2E]"
                                             placeholder="CÓDIGO"
                                         />
                                         <Button 
                                             variant="outline" 
                                             onClick={handleApplyCoupon}
-                                            className="rounded-xl px-4 h-10"
+                                            className="rounded-xl px-4 h-10 border-red-200 text-[#D42637] hover:bg-[#D42637] hover:text-white hover:border-[#D42637] font-semibold transition-colors"
                                         >
                                             Aplicar
                                         </Button>
                                     </div>
                                     {couponMessage && (
-                                        <p className={`text-xs font-medium ${couponMessage.type === 'success' ? 'text-green-600' : 'text-red-500'}`}>
+                                        <p className={`text-xs font-semibold ${couponMessage.type === 'success' ? 'text-[#2D6A4F]' : 'text-red-600'}`}>
                                             {couponMessage.text}
                                         </p>
                                     )}
                                 </div>
 
-                                <div className="h-px bg-border my-4" />
+                                <div className="h-px bg-red-100/80 my-4" />
 
                                 {/* Form fields */}
                                 <div className="space-y-4 pt-2">
                                     <div className="grid grid-cols-2 gap-4">
                                         <div className="space-y-1.5">
-                                            <label htmlFor="firstName" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Nome</label>
+                                            <label htmlFor="firstName" className="text-xs font-bold uppercase tracking-wider text-[#4A2E2E]">Nome</label>
                                             <input
                                                 type="text"
                                                 id="firstName"
                                                 value={formData.firstName}
                                                 onChange={handleInputChange}
-                                                className="w-full bg-secondary/30 border-none rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-primary/20 transition-all outline-none"
+                                                className="w-full bg-[#FFF9F5] border border-red-200/80 rounded-xl px-4 py-2 text-sm focus:border-[#D42637] focus:ring-2 focus:ring-red-100 transition-all outline-none text-[#4A2E2E]"
                                                 placeholder="Seu nome"
                                             />
                                         </div>
                                         <div className="space-y-1.5">
-                                            <label htmlFor="lastName" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Sobrenome</label>
+                                            <label htmlFor="lastName" className="text-xs font-bold uppercase tracking-wider text-[#4A2E2E]">Sobrenome</label>
                                             <input
                                                 type="text"
                                                 id="lastName"
                                                 value={formData.lastName}
                                                 onChange={handleInputChange}
-                                                className="w-full bg-secondary/30 border-none rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-primary/20 transition-all outline-none"
+                                                className="w-full bg-[#FFF9F5] border border-red-200/80 rounded-xl px-4 py-2 text-sm focus:border-[#D42637] focus:ring-2 focus:ring-red-100 transition-all outline-none text-[#4A2E2E]"
                                                 placeholder="Sobrenome"
                                             />
                                         </div>
                                     </div>
                                     <div className="space-y-1.5">
-                                        <label htmlFor="observations" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Observações</label>
+                                        <label htmlFor="observations" className="text-xs font-bold uppercase tracking-wider text-[#4A2E2E]">Observações</label>
                                         <textarea
                                             id="observations"
                                             rows={3}
                                             value={formData.observations}
                                             onChange={handleInputChange}
-                                            className="w-full bg-secondary/30 border-none rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-primary/20 transition-all outline-none resize-none"
-                                            placeholder="Algum detalhe especial?"
+                                            className="w-full bg-[#FFF9F5] border border-red-200/80 rounded-xl px-4 py-2 text-sm focus:border-[#D42637] focus:ring-2 focus:ring-red-100 transition-all outline-none resize-none text-[#4A2E2E]"
+                                            placeholder="Algum detalhe especial ou mensagem?"
                                         />
                                     </div>
                                 </div>
 
-                                <div className="h-px bg-border my-4" />
+                                <div className="h-px bg-red-100/80 my-4" />
                                 <div className="flex justify-between items-center">
-                                    <span className="text-lg font-bold">Total</span>
-                                    <span className="text-3xl font-bold text-primary">
+                                    <span className="text-lg font-bold text-[#4A2E2E]">Total</span>
+                                    <span className="text-3xl font-bold text-[#D42637]">
                                         {formatPrice(totalPrice)}
                                     </span>
                                 </div>
@@ -286,12 +291,12 @@ const Carrinho = () => {
 
                             <ButtonColorful
                                 onClick={handleCheckout}
-                                className="w-full h-16 text-xl font-bold mb-4"
-                                label="Finalizar Compra"
+                                className="w-full h-16 text-xl font-bold mb-4 shadow-button"
+                                label="Finalizar no WhatsApp 🎄"
                             />
 
-                            <p className="text-center text-sm text-muted-foreground">
-                                Finalize seu pedido enviando os detalhes para nosso WhatsApp
+                            <p className="text-center text-sm text-muted-foreground flex items-center justify-center gap-1">
+                                <span>🔒</span> Finalize seu pedido enviando os detalhes para nosso WhatsApp
                             </p>
                         </div>
                     </div>

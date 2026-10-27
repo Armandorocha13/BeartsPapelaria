@@ -68,6 +68,8 @@ export const ProductCard = ({ product }: ProductCardProps) => {
   }, [selectedVariation]);
 
   const [selectedTertiaryVariation, setSelectedTertiaryVariation] = useState(product.tertiaryVariations?.[0] || null);
+  const [selectedQuaternaryVariation, setSelectedQuaternaryVariation] = useState(product.quaternaryVariations?.[0] || null);
+  const [selectedQuinaryVariation, setSelectedQuinaryVariation] = useState(product.quinaryVariations?.[0] || null);
   const { addItem } = useCart();
 
   let currentPrice = selectedVariation ? selectedVariation.price : product.price;
@@ -78,6 +80,14 @@ export const ProductCard = ({ product }: ProductCardProps) => {
 
   if (selectedTertiaryVariation) {
     currentPrice += selectedTertiaryVariation.price;
+  }
+
+  if (selectedQuaternaryVariation) {
+    currentPrice += selectedQuaternaryVariation.price;
+  }
+
+  if (selectedQuinaryVariation) {
+    currentPrice += selectedQuinaryVariation.price;
   }
 
   if (product.subcategory === 'kit-corporativo') {
@@ -107,11 +117,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
       currentPrice = paperType === 'GLOSSY' ? 15.00 : 12.00;
     } else {
       // Outros cartões (Visita, etc)
-      if (paperType === 'GLOSSY') {
-        currentPrice = 45.00;
-      } else {
-        currentPrice = 35.00;
-      }
+      currentPrice = 55.00;
     }
   }
 
@@ -185,23 +191,32 @@ export const ProductCard = ({ product }: ProductCardProps) => {
     }).format(price);
   };
 
-  const increment = () => setQuantity((prev) => prev + 1);
+  const increment = () => setQuantity((prev) => (product.maxQuantity && prev >= product.maxQuantity ? prev : prev + 1));
   const decrement = () => setQuantity((prev) => (prev > (product.minQuantity || 1) ? prev - 1 : (product.minQuantity || 1)));
 
   const handleAddToCart = () => {
+    const extraOptions = [
+      selectedSecondaryVariation?.name,
+      selectedTertiaryVariation?.name,
+      selectedQuaternaryVariation?.name,
+      selectedQuinaryVariation?.name,
+    ].filter(Boolean);
+
+    const extraOptionsText = extraOptions.join(' | ');
+
     addItem({
-      id: `${product.id}${selectedVariation ? '-' + selectedVariation.name : ''}${selectedSecondaryVariation ? '-' + selectedSecondaryVariation.name : ''}`,
+      id: `${product.id}${selectedVariation ? '-' + selectedVariation.name : ''}${selectedSecondaryVariation ? '-' + selectedSecondaryVariation.name : ''}${selectedTertiaryVariation ? '-' + selectedTertiaryVariation.name : ''}${selectedQuaternaryVariation ? '-' + selectedQuaternaryVariation.name : ''}${selectedQuinaryVariation ? '-' + selectedQuinaryVariation.name : ''}`,
       name: selectedVariation 
-        ? `${product.name} - ${selectedVariation.name}${selectedSecondaryVariation ? ' (' + selectedSecondaryVariation.name + ')' : ''}` 
-        : product.name,
+        ? `${product.name} - ${selectedVariation.name}${extraOptionsText ? ' (' + extraOptionsText + ')' : ''}` 
+        : (extraOptionsText ? `${product.name} (${extraOptionsText})` : product.name),
       price: currentPrice,
       image: product.image,
       quantity: quantity,
       category: product.category,
-      paperType: isCalendar || product.secondaryVariationTitle === 'Tipo de Papel:' ? undefined : paperType,
+      paperType: isCalendar || product.noPaper || product.secondaryVariationTitle === 'Tipo de Papel:' ? undefined : paperType,
       handleType: product.category === 'sacolas' ? handleType : undefined,
       magnetType: isCalendar ? magnetType : undefined,
-      secondaryVariation: selectedSecondaryVariation ? selectedSecondaryVariation.name : undefined,
+      secondaryVariation: extraOptionsText || undefined,
       volumeDiscounts: product.volumeDiscounts,
     });
 
@@ -209,7 +224,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
       ? `(${paperType}, ${handleType}${selectedVariation ? ', ' + selectedVariation.name : ''})`
       : isCalendar
         ? `(${magnetType}${selectedVariation ? ', ' + selectedVariation.name : ''})`
-        : `(${product.secondaryVariationTitle === 'Tipo de Papel:' ? '' : paperType + (selectedVariation || selectedSecondaryVariation ? ', ' : '')}${selectedVariation ? selectedVariation.name : ''}${selectedSecondaryVariation ? (selectedVariation ? ', ' : '') + selectedSecondaryVariation.name : ''})`;
+        : `(${product.noPaper || product.secondaryVariationTitle === 'Tipo de Papel:' ? '' : paperType + (selectedVariation || extraOptions.length > 0 ? ', ' : '')}${selectedVariation ? selectedVariation.name : ''}${extraOptionsText ? (selectedVariation ? ', ' : '') + extraOptionsText : ''})`;
 
     toast.success(`${quantity}x ${product.name} ${info} adicionado ao carrinho!`);
   };
@@ -265,6 +280,12 @@ export const ProductCard = ({ product }: ProductCardProps) => {
               Destaque
             </span>
           )}
+          {product.stockNote && (
+            <span className="inline-flex items-center gap-1.5 bg-amber-500 text-white text-xs font-semibold px-2.5 py-1 rounded-full shadow-button">
+              <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+              {product.stockNote}
+            </span>
+          )}
         </div>
       </div>
 
@@ -287,6 +308,13 @@ export const ProductCard = ({ product }: ProductCardProps) => {
           {product.description}
         </p>
 
+        {product.stockNote && (
+          <div className="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-50 border border-amber-200/80 rounded-lg text-xs font-semibold text-amber-800">
+            <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+            {product.stockNote}
+          </div>
+        )}
+
         {/* Price and quantity controls */}
         <div className="mt-4 pt-4 border-t border-border space-y-4">
           {/* Variation Selection (Medidas) */}
@@ -303,7 +331,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
                   const variation = product.variations?.find(v => v.name === e.target.value);
                   if (variation) setSelectedVariation(variation);
                 }}
-                className="w-full bg-secondary/50 border-2 border-border rounded-xl px-3 py-2 text-xs font-medium focus:border-primary focus:ring-0 outline-none transition-all cursor-pointer"
+                className="w-full bg-[#FFF9F5] border-2 border-red-200/80 rounded-xl px-3 py-2 text-xs font-semibold text-[#4A2E2E] focus:border-[#D42637] focus:ring-0 outline-none transition-all cursor-pointer"
               >
                 {product.variations.map(variation => (
                   <option key={variation.name} value={variation.name}>
@@ -326,7 +354,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
                   const variation = availableSecondaryVariations.find(v => v.name === e.target.value);
                   if (variation) setSelectedSecondaryVariation(variation);
                 }}
-                className="w-full bg-secondary/50 border-2 border-border rounded-xl px-3 py-2 text-xs font-medium focus:border-primary focus:ring-0 outline-none transition-all cursor-pointer"
+                className="w-full bg-[#FFF9F5] border-2 border-red-200/80 rounded-xl px-3 py-2 text-xs font-semibold text-[#4A2E2E] focus:border-[#D42637] focus:ring-0 outline-none transition-all cursor-pointer"
               >
                 {availableSecondaryVariations.map(variation => (
                   <option key={variation.name} value={variation.name}>
@@ -349,9 +377,55 @@ export const ProductCard = ({ product }: ProductCardProps) => {
                   const variation = product.tertiaryVariations?.find(v => v.name === e.target.value);
                   if (variation) setSelectedTertiaryVariation(variation);
                 }}
-                className="w-full bg-secondary/50 border-2 border-border rounded-xl px-3 py-2 text-xs font-medium focus:border-primary focus:ring-0 outline-none transition-all cursor-pointer"
+                className="w-full bg-[#FFF9F5] border-2 border-red-200/80 rounded-xl px-3 py-2 text-xs font-semibold text-[#4A2E2E] focus:border-[#D42637] focus:ring-0 outline-none transition-all cursor-pointer"
               >
                 {product.tertiaryVariations.map(variation => (
+                  <option key={variation.name} value={variation.name}>
+                    {variation.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
+          {/* Quaternary Variation Selection */}
+          {product.quaternaryVariations && (
+            <div className="space-y-2">
+              <span className="text-xs font-semibold uppercase text-muted-foreground">
+                {product.quaternaryVariationTitle || 'Opções Extras:'}
+              </span>
+              <select
+                value={selectedQuaternaryVariation?.name}
+                onChange={(e) => {
+                  const variation = product.quaternaryVariations?.find(v => v.name === e.target.value);
+                  if (variation) setSelectedQuaternaryVariation(variation);
+                }}
+                className="w-full bg-[#FFF9F5] border-2 border-red-200/80 rounded-xl px-3 py-2 text-xs font-semibold text-[#4A2E2E] focus:border-[#D42637] focus:ring-0 outline-none transition-all cursor-pointer"
+              >
+                {product.quaternaryVariations.map(variation => (
+                  <option key={variation.name} value={variation.name}>
+                    {variation.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
+          {/* Quinary Variation Selection */}
+          {product.quinaryVariations && (
+            <div className="space-y-2">
+              <span className="text-xs font-semibold uppercase text-muted-foreground">
+                {product.quinaryVariationTitle || 'Opções Extras:'}
+              </span>
+              <select
+                value={selectedQuinaryVariation?.name}
+                onChange={(e) => {
+                  const variation = product.quinaryVariations?.find(v => v.name === e.target.value);
+                  if (variation) setSelectedQuinaryVariation(variation);
+                }}
+                className="w-full bg-[#FFF9F5] border-2 border-red-200/80 rounded-xl px-3 py-2 text-xs font-semibold text-[#4A2E2E] focus:border-[#D42637] focus:ring-0 outline-none transition-all cursor-pointer"
+              >
+                {product.quinaryVariations.map(variation => (
                   <option key={variation.name} value={variation.name}>
                     {variation.name}
                   </option>
@@ -368,7 +442,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
                 <select
                   value={paperType}
                   onChange={(e) => setPaperType(e.target.value)}
-                  className="w-full bg-secondary/50 border-2 border-border rounded-xl px-3 py-2 text-xs font-medium focus:border-primary focus:ring-0 outline-none transition-all cursor-pointer"
+                  className="w-full bg-[#FFF9F5] border-2 border-red-200/80 rounded-xl px-3 py-2 text-xs font-semibold text-[#4A2E2E] focus:border-[#D42637] focus:ring-0 outline-none transition-all cursor-pointer"
                 >
                   {paperOptions.map(option => (
                     <option key={option} value={option}>{option}</option>
@@ -384,7 +458,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
               <select
                 value={handleType}
                 onChange={(e) => setHandleType(e.target.value)}
-                className="w-full bg-secondary/50 border-2 border-border rounded-xl px-3 py-2 text-xs font-medium focus:border-primary focus:ring-0 outline-none transition-all cursor-pointer"
+                className="w-full bg-[#FFF9F5] border-2 border-red-200/80 rounded-xl px-3 py-2 text-xs font-semibold text-[#4A2E2E] focus:border-[#D42637] focus:ring-0 outline-none transition-all cursor-pointer"
               >
                 {handleOptions.map(option => (
                   <option key={option} value={option}>{option}</option>
@@ -400,7 +474,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
               <select
                 value={magnetType}
                 onChange={(e) => setMagnetType(e.target.value)}
-                className="w-full bg-secondary/50 border-2 border-border rounded-xl px-3 py-2 text-xs font-medium focus:border-primary focus:ring-0 outline-none transition-all cursor-pointer"
+                className="w-full bg-[#FFF9F5] border-2 border-red-200/80 rounded-xl px-3 py-2 text-xs font-semibold text-[#4A2E2E] focus:border-[#D42637] focus:ring-0 outline-none transition-all cursor-pointer"
               >
                 <option value="Sem Ímã">Sem Ímã</option>
                 <option value="Com Ímã">Com Ímã (+R$ 1,50)</option>
@@ -454,10 +528,10 @@ export const ProductCard = ({ product }: ProductCardProps) => {
               })()}
             </div>
 
-            <div className="flex items-center gap-3 bg-secondary/50 rounded-2xl p-1">
+            <div className="flex items-center gap-3 bg-red-50/60 border border-red-100 rounded-2xl p-1">
               <button
                 onClick={decrement}
-                className="w-8 h-8 flex items-center justify-center rounded-xl bg-background hover:text-primary transition-colors"
+                className="w-8 h-8 flex items-center justify-center rounded-xl bg-background hover:text-[#D42637] hover:bg-red-50 transition-colors"
                 aria-label="Diminuir quantidade"
               >
                 <Minus className="w-4 h-4" />
@@ -467,7 +541,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
               </span>
               <button
                 onClick={increment}
-                className="w-8 h-8 flex items-center justify-center rounded-xl bg-background hover:text-primary transition-colors"
+                className="w-8 h-8 flex items-center justify-center rounded-xl bg-background hover:text-[#D42637] hover:bg-red-50 transition-colors"
                 aria-label="Aumentar quantidade"
               >
                 <Plus className="w-4 h-4" />

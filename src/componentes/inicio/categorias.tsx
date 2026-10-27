@@ -88,22 +88,35 @@ export const Categories = () => {
               <Link
                 key={category.name}
                 to={category.href}
-                className="flex-none w-[160px] md:w-[200px] group p-6 bg-white border border-red-100/80 rounded-2xl shadow-soft hover:shadow-card hover:border-red-300 transition-all duration-300 hover:-translate-y-1 animate-fade-in snap-start"
+                className="relative overflow-hidden flex-none w-[165px] md:w-[205px] group p-5 bg-gradient-to-b from-white via-[#FFF9F5] to-red-50/40 border-2 border-red-200/80 hover:border-[#D42637] rounded-3xl shadow-soft hover:shadow-card hover:shadow-red-200/50 transition-all duration-300 hover:-translate-y-1.5 animate-fade-in snap-start flex flex-col items-center justify-between"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <div className="flex flex-col items-center text-center gap-3">
-                  <div className="w-14 h-14 rounded-2xl bg-red-50 border border-red-100 flex items-center justify-center group-hover:bg-[#D42637] group-hover:border-[#D42637] group-hover:shadow-md group-hover:shadow-red-200 transition-all duration-300">
+                {/* Linha Vermelha Natalina no topo */}
+                <div className="absolute top-0 left-0 right-0 h-1 bg-[#D42637] opacity-80 group-hover:opacity-100 transition-opacity" />
+
+                {/* Brilho decorativo natalino no canto */}
+                <span className="absolute top-2.5 right-2.5 text-xs opacity-60 group-hover:opacity-100 group-hover:scale-125 transition-all">
+                  ✨
+                </span>
+
+                <div className="flex flex-col items-center text-center gap-2.5 w-full pt-1">
+                  <div className="w-14 h-14 rounded-2xl bg-red-50 border-2 border-red-100 flex items-center justify-center group-hover:bg-[#D42637] group-hover:border-[#D42637] group-hover:shadow-md group-hover:shadow-red-200 group-hover:scale-110 transition-all duration-300">
                     <category.icon className="w-7 h-7 text-[#D42637] group-hover:text-white transition-colors" />
                   </div>
                   <div>
-                    <h3 className="font-heading font-semibold text-[#4A2E2E] group-hover:text-[#D42637] transition-colors text-sm md:text-base">
+                    <h3 className="font-heading font-bold text-[#4A2E2E] group-hover:text-[#D42637] transition-colors text-sm md:text-base">
                       {category.name}
                     </h3>
-                    <p className="text-[10px] md:text-xs text-[#4A2E2E]/65 mt-1">
+                    <p className="text-[10px] md:text-xs text-[#4A2E2E]/70 mt-1 line-clamp-2">
                       {category.description}
                     </p>
                   </div>
                 </div>
+
+                {/* Tag de Ação Natalina */}
+                <span className="mt-3 text-[10px] font-bold text-[#2D6A4F] bg-emerald-50 border border-emerald-200/70 px-2.5 py-0.5 rounded-full group-hover:bg-[#D42637] group-hover:text-white group-hover:border-[#D42637] transition-all flex items-center gap-1 shadow-xs">
+                  Ver presentes 🎁
+                </span>
               </Link>
             ))}
           </div>

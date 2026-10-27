@@ -158,7 +158,7 @@ export const Navbar = () => {
                 className={cn(
                   'flex items-center justify-between px-5 py-4 rounded-2xl text-lg font-semibold transition-all',
                   isActive
-                    ? 'bg-gradient-to-r from-[#D42637] to-[#E11D48] text-white shadow-md'
+                    ? 'bg-[#D42637] text-white shadow-md'
                     : 'hover:bg-red-50 text-[#4A2E2E]'
                 )}
               >

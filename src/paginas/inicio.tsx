@@ -23,8 +23,8 @@ const Index = () => {
     bestSellers.push(...remaining.slice(0, 4 - bestSellers.length));
   }
 
-  // IDs dos Produtos em Destaque de Natal: Kit Árvore (970), Kit Grinch (969), Mini Panetone (973), Caixa Envelope (974), Quadro MDF (971), Taça Acrílica (972), Sacola Presenteável (975), Vinho Personalizado (977)
-  const featuredIds = [970, 969, 973, 974, 971, 972, 975, 977];
+  // IDs dos Produtos em Destaque de Natal: Globo de Neve (979), Kit Árvore (970), Kit Grinch (969), Mini Panetone (973), Caixa Envelope (974), Quadro MDF (971), Taça Acrílica (972), Sacola Presenteável (975), Vinho Personalizado (977)
+  const featuredIds = [979, 970, 969, 973, 974, 971, 972, 975, 977];
   const featuredProducts = featuredIds
     .map(id => natalProducts.find(p => p.id === id))
     .filter((p): p is typeof products[0] => p !== undefined);

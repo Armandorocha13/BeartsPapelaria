@@ -19,8 +19,7 @@ export function ButtonColorful({
         <Button
             asChild={asChild}
             className={cn(
-                "btn-colorful h-10 px-6 rounded-2xl",
-                "text-white font-bold",
+                "h-10 px-6 rounded-2xl bg-[#D42637] hover:bg-[#B91C1C] text-white font-bold transition-all shadow-button active:scale-95 border-none",
                 className
             )}
             {...props}

@@ -31,10 +31,10 @@ const Sobre = () => {
       <section className="bg-gradient-hero py-12 md:py-16">
         <div className="container mx-auto px-4 text-center">
           <h1 className="font-heading text-3xl md:text-5xl font-bold text-foreground mb-4">
-            Sobre a <span className="text-gradient">Bearts Papelaria</span>
+            Sobre a <span className="text-[#D42637]">Bearts Papelaria</span> 🎄
           </h1>
           <p className="text-muted-foreground max-w-xl mx-auto">
-            Conheça nossa história e paixão por papelaria
+            Conheça nossa história e paixão por papelaria afetiva
           </p>
         </div>
       </section>
@@ -44,15 +44,15 @@ const Sobre = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto">
             {/* Notebook Paper Container */}
-            <div className="bg-paper rounded-2xl shadow-card overflow-hidden">
+            <div className="bg-paper rounded-2xl shadow-card overflow-hidden border border-red-100">
               {/* Paper Header */}
-              <div className="h-8 bg-gradient-button" />
+              <div className="h-4 bg-[#D42637]" />
 
               {/* Content with notebook lines */}
               <div className="notebook-paper notebook-margin py-8 pr-8">
                 <article className="space-y-6">
                   <p className="text-lg text-foreground leading-relaxed">
-                    <span className="text-primary font-semibold text-2xl font-heading">B</span>em-vindos à Bearts Papelaria! Minha história começou em 2025, quando decidi transformar minha paixão por criar e personalizar em um negócio que pudesse inspirar outras pessoas.
+                    <span className="text-[#D42637] font-semibold text-2xl font-heading">B</span>em-vindos à Bearts Papelaria! Minha história começou em 2025, quando decidi transformar minha paixão por criar e personalizar em um negócio que pudesse inspirar outras pessoas.
                   </p>
 
                   <p className="text-foreground leading-relaxed">

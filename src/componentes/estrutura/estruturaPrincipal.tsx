@@ -14,7 +14,7 @@ export const Layout = ({ children }: LayoutProps) => {
   return (
     <div className="min-h-screen flex flex-col relative bg-[#FFF9F5]">
       {/* Barra de Anúncio Especial de Natal no Topo 🎄 */}
-      <div className="bg-gradient-to-r from-[#D42637] via-[#C41E3A] to-[#F59E0B] text-white py-2 px-4 text-center text-xs sm:text-sm font-medium z-50 flex items-center justify-center gap-2 shadow-sm relative overflow-hidden">
+      <div className="bg-[#D42637] text-white py-2 px-4 text-center text-xs sm:text-sm font-medium z-50 flex items-center justify-center gap-2 shadow-sm relative overflow-hidden">
         <Sparkles className="w-4 h-4 animate-pulse shrink-0 text-amber-300" />
         <span>
           <strong>🎄 O Natal Chegou na Bearts!</strong> Presentes & mimos artesanais feitos com carinho.

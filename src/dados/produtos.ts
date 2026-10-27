@@ -124,12 +124,18 @@ export interface Product {
   kraftImages?: string[];
   isNew?: boolean;
   isFeatured?: boolean;
+  stockNote?: string;
+  maxQuantity?: number;
   variations?: { name: string; price: number; image?: string }[];
   primaryVariationTitle?: string;
   secondaryVariations?: { name: string; price: number; format?: string }[];
   secondaryVariationTitle?: string;
   tertiaryVariations?: { name: string; price: number }[];
   tertiaryVariationTitle?: string;
+  quaternaryVariations?: { name: string; price: number }[];
+  quaternaryVariationTitle?: string;
+  quinaryVariations?: { name: string; price: number }[];
+  quinaryVariationTitle?: string;
   minQuantity?: number;
   noPaper?: boolean;
   volumeDiscounts?: { quantity: number; discount: number }[];
@@ -591,6 +597,20 @@ export const products: Product[] = [
       { name: 'Kit com 5 un', price: 16.00 },
       { name: 'Kit com 9 un', price: 27.00 },
     ],
+  },
+  {
+    id: 979,
+    name: 'Globo de Neve',
+    description: 'Globo de neve natalino personalizado com foto frente e verso. Apenas 5un em estoque.',
+    price: 55.00,
+    category: 'natal',
+    subcategory: 'globo-de-neve',
+    image: '/images/globo de neve.jpg',
+    isNew: true,
+    isFeatured: true,
+    noPaper: true,
+    stockNote: 'Apenas 5un em estoque',
+    maxQuantity: 5,
   },
   {
     id: 901,
@@ -1412,9 +1432,19 @@ export const products: Product[] = [
     ],
   },
   {
+    id: 100,
+    name: 'Micropolaroides 15un',
+    description: 'Kit com 15 micropolaroides perfeitas para capinhas de celular, carteira ou presentear quem você ama.',
+    price: 5.00,
+    category: 'fotos',
+    subcategory: 'polaroide',
+    image: '/images/micropolaroides.jpg',
+    isNew: true,
+  },
+  {
     id: 101,
     name: 'Polaroid Mini',
-    description: 'Polaroid tamanho mini (5x7cm), ideal para carteira ou decoração delicada.',
+    description: 'Polaroid tamanho mini (6x7cm), ideal para carteira ou decoração delicada.',
     price: 1.25,
     category: 'fotos',
     subcategory: 'polaroide',
@@ -1423,7 +1453,7 @@ export const products: Product[] = [
   {
     id: 102,
     name: 'Polaroid Clássica',
-    description: 'O formato clássico (7x10cm) que todo mundo ama, com espaço para legenda.',
+    description: 'O formato clássico (9x10cm) que todo mundo ama, com espaço para legenda.',
     price: 3.00,
     category: 'fotos',
     subcategory: 'polaroide',
@@ -1432,7 +1462,7 @@ export const products: Product[] = [
   {
     id: 103,
     name: 'Polaroid Grande',
-    description: 'Polaroid em tamanho maior (10x12cm) para destacar seus melhores momentos.',
+    description: 'Polaroid em tamanho maior (10x11cm) para destacar seus melhores momentos.',
     price: 6.00,
     category: 'fotos',
     subcategory: 'polaroide',
@@ -1463,7 +1493,7 @@ export const products: Product[] = [
     id: 3,
     name: 'Revelação 10x15 Premium',
     description: 'Revelação de foto no tamanho clássico 10x15cm em papel fotográfico.',
-    price: 8.00,
+    price: 4.00,
     category: 'fotos',
     subcategory: '10x15',
     image: imgFoto10x15_1,
@@ -1589,7 +1619,7 @@ export const products: Product[] = [
     id: 305,
     name: 'Caixa Cenário',
     description: 'Embalagem de luxo com cenário 3D temático para decoração.',
-    price: 15.00,
+    price: 25.00,
     category: 'caixas',
     subcategory: 'caixa-cenario',
     image: imgCaixaCenario,
@@ -1631,7 +1661,7 @@ export const products: Product[] = [
     id: 309,
     name: 'Porta Sabonete',
     description: 'Caixa delicada para sabonetes ou mimos artesanais.',
-    price: 5.00,
+    price: 8.00,
     category: 'caixas',
     subcategory: 'porta-sabonete',
     image: imgCaixaPortaSabonete,
@@ -1649,7 +1679,7 @@ export const products: Product[] = [
     id: 311,
     name: 'Cachepô',
     description: 'Cachepô personalizado para guloseimas ou pequenos vasos.',
-    price: 3.00,
+    price: 7.00,
     category: 'caixas',
     subcategory: 'cachepo',
     image: imgCaixaCachepo,
@@ -1833,7 +1863,7 @@ export const products: Product[] = [
     id: 21,
     name: 'Chaveiro Quadrado 3x4',
     description: 'Chaveiro em acrílico resistente com foto personalizada frente e verso.',
-    price: 8.50,
+    price: 12.00,
     category: 'chaveiros',
     subcategory: 'acrilico-quadrado',
     image: imgChaveiroQuadrado1,
@@ -1845,7 +1875,7 @@ export const products: Product[] = [
     id: 22,
     name: 'Chaveiro Redondo 3x4',
     description: 'Chaveiro redondo em acrílico cristal, perfeito para lembranças.',
-    price: 10.00,
+    price: 12.00,
     category: 'chaveiros',
     subcategory: 'acrilico-redondo',
     image: imgChaveiroRedondo,
@@ -1855,14 +1885,14 @@ export const products: Product[] = [
     id: 23,
     name: 'Cartão de Visita',
     description: 'A primeira impressão é a que fica. Cartão profissional para elevar a credibilidade',
-    price: 35.00,
+    price: 55.00,
     category: 'cartoes',
     subcategory: 'visita',
     image: imgCartaoVisita1,
     images: [imgCartaoVisita1, imgCartaoVisita2],
     isNew: true,
     variations: [
-      { name: '50 unidades', price: 35.00 },
+      { name: '50 unidades', price: 55.00 },
     ],
   },
   {
@@ -2031,36 +2061,7 @@ export const products: Product[] = [
     images: [imgCalendarioA4_1, imgCalendarioA4_2],
     isNew: true,
   },
-  {
-    id: 127,
-    name: 'Buquê de Borboletas',
-    description: 'Buque de borboletas, iluminado, com 3 polaroides, selecione a cor apos a compra',
-    price: 55.00,
-    category: 'outros',
-    subcategory: 'buque-borboletas',
-    image: imgBuqueBorboletas,
-    isNew: true,
-    variations: [
-      { name: 'P', price: 55.00 },
-      { name: 'M', price: 70.00 },
-      { name: 'G', price: 80.00 },
-    ],
-  },
-  {
-    id: 324,
-    name: 'Buquê Van Gogh',
-    description: 'Buque de borboletas azuis com girassois amarelos, 1 polaroide inclusa',
-    price: 55.00,
-    category: 'outros',
-    subcategory: 'buque-borboletas',
-    image: imgBuqueVanGogh,
-    isNew: true,
-    variations: [
-      { name: 'P', price: 55.00 },
-      { name: 'M', price: 70.00 },
-      { name: 'G', price: 80.00 },
-    ],
-  },
+
   {
     id: 128,
     name: 'Kit Mini Ímã',
@@ -2755,31 +2756,75 @@ export const products: Product[] = [
   {
     id: 232,
     name: 'Buquê de Borboletas',
-    description: 'Iluminado com LED e 3 polaroides personalizadas.',
-    price: 55.00,
+    description: 'Buquê encantador de borboletas artesanais feito com afeto e delicadeza. Selecione a cor após a compra!',
+    price: 65.00,
     category: 'dia-dos-namorados',
     subcategory: 'buque-borboletas',
     image: '/images/WhatsApp Image 2026-08-25 at 19.22.36.jpeg',
     isNew: true,
+    noPaper: true,
+    primaryVariationTitle: 'Tamanho:',
     variations: [
-      { name: 'P', price: 55.00 },
-      { name: 'M', price: 70.00 },
-      { name: 'G', price: 80.00 },
+      { name: 'P', price: 65.00 },
+      { name: 'M', price: 85.00 },
+      { name: 'G', price: 100.00 },
+    ],
+    secondaryVariationTitle: 'Composição:',
+    secondaryVariations: [
+      { name: 'Apenas Borboletas', price: 0 },
+      { name: 'Borboletas e Flores', price: 0 },
+    ],
+    tertiaryVariationTitle: 'Iluminação:',
+    tertiaryVariations: [
+      { name: 'Com Luz', price: 0 },
+      { name: 'Sem Luz', price: 0 },
+    ],
+    quaternaryVariationTitle: 'Foto Polaroide:',
+    quaternaryVariations: [
+      { name: 'Sem Polaroide', price: 0 },
+      { name: 'Com Polaroide (+R$ 2,50)', price: 2.50 },
+    ],
+    quinaryVariationTitle: 'Cartão Personalizado:',
+    quinaryVariations: [
+      { name: 'Sem Cartão Personalizado', price: 0 },
+      { name: 'Com Cartão Personalizado (+R$ 3,00)', price: 3.00 },
     ],
   },
   {
     id: 233,
     name: 'Buquê Van Gogh',
-    description: 'Buque de borboletas azuis com girassois amarelos, 1 polaroide inclusa',
-    price: 55.00,
+    description: 'Buquê encantador de borboletas azuis com girassóis amarelos inspirado nas obras de Van Gogh, feito artesanalmente com muito afeto.',
+    price: 65.00,
     category: 'dia-dos-namorados',
     subcategory: 'buque-borboletas',
     image: '/images/buque van gogh.jpeg',
     isNew: true,
+    noPaper: true,
+    primaryVariationTitle: 'Tamanho:',
     variations: [
-      { name: 'P', price: 55.00 },
-      { name: 'M', price: 70.00 },
-      { name: 'G', price: 80.00 },
+      { name: 'P', price: 65.00 },
+      { name: 'M', price: 85.00 },
+      { name: 'G', price: 100.00 },
+    ],
+    secondaryVariationTitle: 'Composição:',
+    secondaryVariations: [
+      { name: 'Apenas Borboletas', price: 0 },
+      { name: 'Borboletas e Flores', price: 0 },
+    ],
+    tertiaryVariationTitle: 'Iluminação:',
+    tertiaryVariations: [
+      { name: 'Com Luz', price: 0 },
+      { name: 'Sem Luz', price: 0 },
+    ],
+    quaternaryVariationTitle: 'Foto Polaroide:',
+    quaternaryVariations: [
+      { name: 'Sem Polaroide', price: 0 },
+      { name: 'Com Polaroide (+R$ 2,50)', price: 2.50 },
+    ],
+    quinaryVariationTitle: 'Cartão Personalizado:',
+    quinaryVariations: [
+      { name: 'Sem Cartão Personalizado', price: 0 },
+      { name: 'Com Cartão Personalizado (+R$ 3,00)', price: 3.00 },
     ],
   },
   {

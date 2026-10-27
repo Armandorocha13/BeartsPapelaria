@@ -56,7 +56,7 @@ export const WelcomeModal = () => {
     return (
         <Dialog open={isOpen} onOpenChange={handleClose}>
             <DialogContent className="w-[94vw] sm:max-w-[500px] max-h-[92vh] overflow-y-auto border-none bg-white rounded-[1.5rem] shadow-2xl custom-scrollbar p-0">
-                <div className="sticky top-0 left-0 w-full h-1.5 bg-gradient-to-r from-red-500 via-amber-400 to-emerald-500 shrink-0 z-10" />
+                <div className="sticky top-0 left-0 w-full h-1.5 bg-[#D42637] shrink-0 z-10" />
                 <div className="p-4 sm:p-8">
 
                 <DialogHeader className="pt-1 sm:pt-4 text-center">
